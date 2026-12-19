@@ -4,7 +4,7 @@
 
 FitStreak is a private, student-friendly activity tracker for logging everyday movement, understanding weekly patterns, setting realistic goals, and keeping up a kind, sustainable routine.
 
-> **Publishing status:** The application source, tests, and production build are ready. The public GitHub target exists, but the source push is waiting for the connected GitHub credential to be authorized for the Pages workflow. No live deployment or video link is claimed yet.
+> **Publishing status:** Source and live site are published on GitHub Pages. The explanation video has not been recorded or uploaded yet.
 
 ## The problem
 
@@ -77,16 +77,20 @@ All dashboard windows use **today plus the six preceding local calendar dates**.
 
 ## Deployment
 
-**Live URL:** Not deployed or verified yet.
+- **Repository:** [github.com/rajveerviditjaiswal5555-create/fitstreak](https://github.com/rajveerviditjaiswal5555-create/fitstreak)
+- **Live app:** [rajveerviditjaiswal5555-create.github.io/fitstreak](https://rajveerviditjaiswal5555-create.github.io/fitstreak/)
 
-GitHub Pages is prepared as the default static host so it can use the same public repository without a separate backend or account. After creating the repository and pushing the `main` branch, open **Settings → Pages** and select **GitHub Actions** as the build/deployment source. The included workflow builds and publishes `dist` on each push. Vite uses relative asset paths so the app works under a repository subpath.
+The app is hosted on GitHub Pages, served from the `gh-pages` branch. To publish an update, rebuild and push the production output:
 
-Alternatively, deploy on Vercel or Netlify by connecting the public repository and using:
+```bash
+npm run build
+cd dist
+git add -A
+git commit -m "Deploy FitStreak"
+git push origin gh-pages
+```
 
-- Build command: `npm run build`
-- Output directory: `dist`
-
-After deployment, open the URL in a private/incognito window and test a refresh, adding an activity, history filtering, and a narrow mobile viewport. Replace this section with the real public URL only after those checks succeed.
+Vite uses relative asset paths, so the app works under the repository subpath. The same build can be deployed to Vercel or Netlify with build command `npm run build` and output directory `dist`.
 
 ## Explanation video
 
@@ -98,11 +102,11 @@ The narration, scene plan, and recording checklist are in [`docs/VIDEO_SCRIPT.md
 - **OpenAI GPT-6 Luna** assisted with implementation, interface design, tests, and documentation.
 - **Node.js and npm** were used to install dependencies, run tests, and build the app.
 - **Vite, React, TypeScript, date-fns, Recharts, Lucide React, and Vitest** are the frameworks/libraries used in the application and its development workflow.
-- The OpenCode in-app Chromium browser was used for desktop/mobile interaction checks and the included screenshots.
-- GitHub.com was used to verify the signed-in account, check repository-name availability, and create the public repository target. The source push is pending the credential scope noted above.
+- The OpenCode in-app Chromium browser was used for desktop/mobile interaction checks, the included screenshots, and verifying the live deployment.
+- GitHub.com was used to verify the signed-in account, check repository-name availability, and create the public repository. Git and GitHub Pages publish the source and live build.
 - Google Fonts (DM Sans and Manrope) are loaded from Google Fonts when network access is available; system fallbacks are provided.
 - No external AI service or API key is used by FitStreak. “AI-style” suggestions are generated locally from the user's goal and activity data using deterministic application logic.
-- No app builder was used. GitHub Pages is prepared as the hosting target, but the workflow has not been pushed or run yet.
+- No app builder was used. GitHub Pages is the hosting target.
 
 ## License
 
